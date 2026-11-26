@@ -68,10 +68,16 @@ export default function CfpTalkSelector({ papers }: CfpTalkSelectorProps) {
         <CopyTextPanel
           title={`Abstract: ${variant.title}`}
           text={variant.text}
+          showSentenceCount
         />
       )}
       {paper.notes && (
-        <CopyTextPanel title="Submission notes" text={paper.notes} maxHeight />
+        <CopyTextPanel
+          title="Submission notes"
+          text={paper.notes}
+          maxHeight
+          showSentenceCount
+        />
       )}
     </div>
   );

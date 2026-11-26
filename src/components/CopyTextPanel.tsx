@@ -8,16 +8,25 @@ interface CopyTextPanelProps {
   title: string;
   text: string;
   maxHeight?: boolean;
+  showSentenceCount?: boolean;
 }
+
+const sentenceSegmenter = new Intl.Segmenter("en", {
+  granularity: "sentence",
+});
 
 export default function CopyTextPanel({
   title,
   text,
   maxHeight = false,
+  showSentenceCount = false,
 }: CopyTextPanelProps) {
   const [copied, setCopied] = useState(false);
   const resetTimeout = useRef<number | null>(null);
   const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const sentenceCount = showSentenceCount
+    ? Array.from(sentenceSegmenter.segment(text.trim())).length
+    : 0;
 
   useEffect(
     () => () => {
@@ -42,6 +51,11 @@ export default function CopyTextPanel({
         <span className="flex flex-wrap gap-2">
           <Badge>{text.length} characters</Badge>
           <Badge>{wordCount} words</Badge>
+          {showSentenceCount && (
+            <Badge>
+              {sentenceCount} {sentenceCount === 1 ? "sentence" : "sentences"}
+            </Badge>
+          )}
           <Badge className="[color:white] [background:var(--color-brand)]">
             {copied ? "Copied" : "Click to copy"}
           </Badge>
